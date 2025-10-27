@@ -1,0 +1,31 @@
+@startuml
+title MVC Pattern
+
+package Model {
+    class User {
+        - id: String
+        - name: String
+        + getId(): String
+        + getName(): String
+    }
+}
+
+package View {
+    class UserView {
+        + displayUser(user: User): void
+    }
+}
+
+package Controller {
+    class UserController {
+        - user: User
+        - view: UserView
+        + setUser(user: User): void
+        + updateView(): void
+    }
+}
+
+UserController "1" o-- "1" User : manages >
+UserController "1" o-- "1" UserView : uses >
+
+@enduml

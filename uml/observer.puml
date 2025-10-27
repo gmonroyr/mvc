@@ -1,0 +1,31 @@
+@startuml
+title Observer Pattern
+
+interface Subject {
+    + attach(observer: Observer): void
+    + detach(observer: Observer): void
+    + notify(): void
+}
+
+interface Observer {
+    + update(subject: Subject): void
+}
+class ConcreteSubject implements Subject {
+    - observers: List<Observer>
+    - state: String
+
+    + attach(observer: Observer): void
+    + detach(observer: Observer): void
+    + notify(): void
+    + getState(): String
+    + setState(state: String): void
+}
+class ConcreteObserver implements Observer {
+    - name: String
+
+    + update(subject: Subject): void
+}
+Subject <|.. ConcreteSubject
+Observer <|.. ConcreteObserver
+ConcreteSubject "1" o-- "*" ConcreteObserver : notifies >
+@enduml

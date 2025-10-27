@@ -1,0 +1,20 @@
+@startuml
+title Composite Pattern
+
+interface Component {
+    + operation(): void
+}
+
+class Leaf implements Component {
+    + operation(): void
+}
+
+class Composite implements Component {
+    - children: List<Component>
+
+    + operation(): void
+    + add(child: Component): void
+    + remove(child: Component): void
+}
+
+@enduml
