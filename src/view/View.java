@@ -15,7 +15,7 @@ public class View extends Component implements Observer{
         this.strategy = strategy;
         this.root = root;
     }
-    public void setRoot(Component rootComponent) {
+    public void setRoot(Component root) {
         this.root = root;
     }
 
